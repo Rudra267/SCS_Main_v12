@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Noto+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-green: var(--brand-green);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-deep: var(--brand-deep);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --font-display: "Merriweather", Georgia, serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Vibrant brand palette */
+  --brand-cyan: oklch(0.85 0.16 200);
+  --brand-green: oklch(0.88 0.22 155);
+  --brand-lime: oklch(0.92 0.27 140);
+  --brand-mint: oklch(0.9 0.18 165);
+  /* Deep teal for accessible text/CTA on white */
+  --brand-deep: oklch(0.45 0.12 200);
+  --brand-deeper: oklch(0.32 0.08 215);
+
+  /* Light premium base */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.03 220);
+  --surface: oklch(0.985 0.005 200);
+  --surface-elevated: oklch(0.97 0.01 200);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 220);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 220);
+
+  --primary: var(--brand-deep);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.01 200);
+  --secondary-foreground: oklch(0.18 0.03 220);
+  --muted: oklch(0.97 0.01 200);
+  --muted-foreground: oklch(0.5 0.02 220);
+  --accent: oklch(0.95 0.04 180);
+  --accent-foreground: oklch(0.32 0.08 215);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 220);
+  --input: oklch(1 0 0);
+  --ring: var(--brand-cyan);
+
+  /* Effects */
+  --gradient-brand: linear-gradient(135deg, oklch(0.85 0.16 200), oklch(0.9 0.18 165) 50%, oklch(0.88 0.22 155));
+  --gradient-deep: linear-gradient(135deg, oklch(0.32 0.08 215), oklch(0.45 0.12 200));
+  --gradient-soft: linear-gradient(180deg, oklch(0.985 0.01 200), oklch(1 0 0));
+  --gradient-hero-overlay: linear-gradient(120deg, oklch(0.32 0.08 215 / 0.85) 0%, oklch(0.32 0.08 215 / 0.55) 50%, oklch(0.45 0.12 200 / 0.35) 100%);
+  --shadow-glow: 0 18px 50px -18px oklch(0.45 0.12 200 / 0.45);
+  --shadow-card: 0 4px 24px -8px oklch(0.32 0.08 215 / 0.12);
+  --shadow-card-hover: 0 18px 40px -12px oklch(0.32 0.08 215 / 0.18);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Noto Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Merriweather", Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    background: linear-gradient(135deg, oklch(0.6 0.16 200), oklch(0.55 0.18 175), oklch(0.6 0.2 155));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-deep {
+    background: var(--gradient-deep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-brand { background: var(--gradient-brand); }
+  .bg-gradient-deep { background: var(--gradient-deep); }
+  .bg-gradient-soft { background: var(--gradient-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-card-hover { box-shadow: var(--shadow-card-hover); }
+  .border-brand { border-color: var(--brand-cyan); }
+
+  .reveal {
+    opacity: 0;
+    will-change: opacity, transform;
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-up {
+    transform: translate3d(0, 28px, 0);
+  }
+
+  .reveal-down {
+    transform: translate3d(0, -28px, 0);
+  }
+
+  .reveal-left {
+    transform: translate3d(28px, 0, 0);
+  }
+
+  .reveal-right {
+    transform: translate3d(-28px, 0, 0);
+  }
+
+  .reveal-zoom {
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-up,
+  .reveal-down,
+  .reveal-left,
+  .reveal-right,
+  .reveal-zoom,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
